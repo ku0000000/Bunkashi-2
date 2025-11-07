@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本文化史 - 桃山から化政まで 詳細学習</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;700&display=swap');
+        body {
+            font-family: 'Noto Sans JP', 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .tab-button.active {
+            border-bottom: 3px solid #3b82f6;
+            color: #3b82f6;
+            font-weight: 700;
+        }
+        /* 穴埋め部分の強調スタイル */
+        .fill-in-gap {
+            color: #ef4444; /* red-500 */
+            font-weight: 800;
+            font-size: 1.125rem; /* text-xl */
+            border-bottom: 3px solid #ef4444;
+            padding: 0 4px;
+            line-height: 1.5;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- ヘッダーとタイトル -->
+    <header class="text-center mb-8">
+        <h1 class="text-4xl font-extrabold text-blue-700">日本文化史 共通テスト 詳細学習 </h1>
+        <p class="text-gray-600 mt-2">桃山文化から化政文化までの流れを深掘り学習！</p>
+    </header>
+
+    <!-- 時代選択タブ -->
+    <nav class="flex flex-wrap justify-center space-x-2 md:space-x-4 mb-8 p-3 bg-white rounded-xl shadow-lg">
+        <!-- ボタンはJSで生成されます -->
+    </nav>
+
+    <!-- メインコンテンツエリア -->
+    <main class="max-w-4xl mx-auto">
+        
+        <!-- 時代情報とタブメニュー -->
+        <div id="period-info-container" class="bg-white rounded-xl shadow-lg mb-6">
+            <div id="period-info" class="text-center p-4 rounded-t-xl bg-indigo-100 text-indigo-800">
+                <!-- 時代情報がここに表示される -->
+                <h2 class="text-2xl font-bold">時代を選択してください</h2>
+                <p class="text-sm">学習を始めるには上のボタンを押してください。</p>
+            </div>
+            
+            <!-- サブタブナビゲーション (要約を追加) -->
+            <div id="sub-tabs" class="flex justify-center border-b border-gray-200">
+                <button onclick="changeSubTab('detail')" id="tab-detail" class="tab-button active py-3 px-6 text-gray-600 transition duration-150">詳細解説</button>
+                <button onclick="changeSubTab('summary')" id="tab-summary" class="tab-button py-3 px-6 text-gray-600 transition duration-150">要約</button>
+                <button onclick="changeSubTab('drill')" id="tab-drill" class="tab-button py-3 px-6 text-gray-600 transition duration-150">穴埋めドリル</button>
+            </div>
+        </div>
+
+        <!-- 1. タブコンテンツ：詳細解説 (IDをdetailに変更) -->
+        <div id="detail-content" class="tab-content active p-6 bg-white rounded-xl shadow-lg mb-8">
+            <h3 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2">【時代別詳細解説】</h3>
+            <div id="detail-details" class="space-y-4 text-gray-700">
+                <!-- 詳細解説コンテンツがJSでロードされる -->
+                <p>選択された時代の解説が表示されます。</p>
+            </div>
+
+            <!-- 画像検索結果エリア -->
+            <div class="mt-8 pt-4 border-t border-gray-200">
+                <h4 class="text-lg font-bold text-blue-600 mb-3">🎨 代表作品ギャラリー</h4>
+                <div id="art-gallery" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <!-- 画像とキャプションがJSでロードされる -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. タブコンテンツ：要約 (新規追加) -->
+        <div id="summary-content" class="tab-content p-6 bg-white rounded-xl shadow-lg mb-8">
+            <h3 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2">【時代別要点サマリー】</h3>
+            <div id="summary-digest" class="space-y-4 text-gray-700">
+                <!-- 要約コンテンツがJSでロードされる -->
+                <p>選択された時代の要約が表示されます。</p>
+            </div>
+        </div>
+
+        <!-- 3. タブコンテンツ：穴埋めドリル（一覧形式） -->
+        <div id="drill-content" class="tab-content p-6 bg-white rounded-xl shadow-lg mb-8">
+            <h3 class="text-xl font-bold text-gray-800 mb-6 border-b pb-2">📚 穴埋めドリル問題一覧（[ ]に適切な語句を入れよ）</h3>
+            
+            <!-- 全問題のリストコンテナ -->
+            <div id="drill-list-container" class="space-y-8">
+                <!-- 問題がここに動的に挿入される -->
+                <p class="text-center text-gray-500">時代を選択するか、「穴埋めドリル」タブに切り替えてください。</p>
+            </div>
+
+            <!-- 一括判定ボタンとリセットボタン -->
+            <div id="drill-controls" class="mt-8 text-center hidden">
+                <button onclick="checkAllAnswers()" id="check-all-button" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-xl transition duration-200 shadow-lg active:shadow-none">
+                    一括判定
+                </button>
+                <button onclick="resetAnswers()" class="bg-gray-400 hover:bg-gray-500 text-white font-bold py-3 px-8 rounded-xl transition duration-200 shadow-lg ml-4 active:shadow-none">
+                    リセット
+                </button>
+            </div>
+            
+            <!-- 全体の解答解説表示エリア -->
+            <div id="drill-solution-details" class="mt-6 p-4 bg-white border-2 border-gray-200 rounded-xl shadow-lg hidden">
+                <h4 class="text-xl font-extrabold text-blue-700 mb-4 border-b-2 pb-2">💡 全問解答・解説一覧</h4>
+                <div id="solution-list" class="space-y-4">
+                    <!-- 個々の問題の解答がここに表示される -->
+                </div>
+            </div>
+
+            <!-- 判定結果と理解度サマリー表示エリア -->
+            <div id="drill-result-summary" class="mt-6 p-4 bg-yellow-50 border-2 border-yellow-200 rounded-xl shadow-inner hidden">
+                <!-- 結果がここに表示される -->
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // --- 1. 学習データ定義 ---
+        // データ構造は変更なし
+        const cultureData = [
+            {
+                period: "桃山文化",
+                years: "安土・桃山時代末期～江戸時代初期",
+                description: "戦国時代の終結期に栄え、権力の誇示と豪華絢爛さを特徴とする。力強く開放的で国際的な側面を持つ。",
+                summary: {
+                    建築: "権力者の富と権威を象徴する**城郭建築**が中心（安土城・大坂城・姫路城など）。内部は**書院造**を基調とし、広大な空間と豪華な装飾が特徴。茶会のために**草庵風茶室**（待庵）が確立され、大徳寺唐門や西本願寺飛雲閣などの**移築建築**も残る。",
+                    絵画: "城郭の障壁画が最盛期。**金箔地**に岩絵の具で青や緑を彩色する**濃絵（だみえ）**の技法が用いられ、空間の豪華さを演出した。**狩野永徳**が剛健な様式を大成。水墨画では**長谷川等伯**が『松林図屏風』で、独自の静謐な画風を確立した。また、**南蛮屛風**に代表される風俗画も発展した。",
+                    その他: "**千利休**が簡素さを旨とする**佗茶**を大成し、豊臣秀吉の豪華な黄金の茶室と対比される。芸能では**出雲阿国**が始めた**阿国歌舞伎**が人気を博し、後の歌舞伎の源流となった。ヨーロッパとの接触による**南蛮文化**（地球儀、キリシタン版）の影響も大きかった。",
+                },
+                artworks: [
+                    { title: "唐獅子図屛風", artist: "狩野永徳", type: "絵画", imageUrl: "https://i.postimg.cc/662PX3K3/01-tang-shi-zi-tu-ping-feng-you-zhi.jpg" },
+                    { title: "松林図屏風", artist: "長谷川等伯", type: "絵画", imageUrl: "https://i.postimg.cc/W1DCvqZy/A-10471-A-10471-L-02.jpg" },
+                ],
+                facts: [
+                    { question: "戦国時代の終結期に栄えた桃山文化の建築の中心は、高層の天守閣を持つ[ ]である。", answer: "城郭建築" },
+                    { question: "城郭の障壁画に用いられた、金箔地に青や緑を彩色する豪華な技法は、[ ]である。", answer: "濃絵（だみえ）" },
+                    { question: "濃絵を大成し、安土城などの障壁画を描いた狩野派の画家は、[ ]である。", answer: "狩野永徳" },
+                    { question: "水墨画で独自な静謐な様式を確立し、『松林図屏風』を描いた画家は[ ]である。", answer: "長谷川等伯" },
+                    { question: "簡素さを旨とする佗茶を大成した茶人として知られるのは[ ]である。", answer: "千利休" },
+                    { question: "後の歌舞伎の源流となり、出雲阿国が始めた芸能は[ ]である。", answer: "阿国歌舞伎" },
+                ]
+            },
+            {
+                period: "寛永期の文化",
+                years: "江戸時代初期（寛永年間頃）",
+                description: "桃山文化の豪華さを継承しつつ、公家や大名の洗練された趣味が加わり、優美で装飾的な要素が強まった。",
+                summary: {
+                    思想: "幕府が儒教の一派である**朱子学**を正学として採用し、秩序維持の思想的基盤とした。**林羅山**が徳川家康に仕えて幕府の侍講を務め、朱子学の普及に努めた。",
+                    建築: "**権現造**（日光東照宮）に代表される、豪華な装飾彫刻を施した霊廟建築が流行。一方で、公家文化の影響を受けた**数寄屋造**（桂離宮、修学院離宮）が確立。これは書院造に茶室の簡素で自然な趣を取り入れた、洗練された建築様式である。",
+                    絵画工芸: "**狩野探幽**が幕府の御用絵師となり、**江戸狩野**の基礎を確立。また、**俵屋宗達**が**琳派**の創始者とされ、大胆な構図と金銀箔を用いた装飾的な画風（『風神雷神図屛風』）を確立した。工芸では、肥前の**有田焼**が日本初の磁器として生産され、後に**酒井田柿右衛門**が赤絵を完成させた。",
+                },
+                artworks: [
+                    { title: "日光東照宮 陽明門", artist: "権現造", type: "建築", imageUrl: "https://placehold.co/150x100/fcd34d/000000?text=日光東照宮" },
+                    { title: "桂離宮", artist: "数寄屋造", type: "建築", imageUrl: "https://placehold.co/150x100/d9f991/000000?text=桂離宮" },
+                    { title: "風神雷神図屛風", artist: "俵屋宗達", type: "絵画", imageUrl: "https://i.postimg.cc/Qx77YqfB/A-10471-A-10471-L-01.jpg" },
+                ],
+                facts: [
+                    { question: "幕府が正学として採用し、林羅山が普及に努めた儒教の一派は[ ]である。", answer: "朱子学" },
+                    { question: "日光東照宮に代表される、豪華な装飾彫刻を持つ霊廟建築の様式を[ ]という。", answer: "権現造" },
+                    { question: "書院造に茶室の簡素な趣を取り入れた、洗練された建築様式は[ ]である。", answer: "数寄屋造" },
+                    { question: "琳派の創始者とされ、『風神雷神図屛風』を描いた画家は[ ]である。", answer: "俵屋宗達" },
+                    { question: "日本初の磁器であり、酒井田柿右衛門が赤絵を完成させたのは肥前の[ ]である。", answer: "有田焼" },
+                ]
+            },
+            {
+                period: "元禄文化",
+                years: "江戸中期（元禄年間頃）",
+                description: "泰平の世となり、経済力をつけた**上方（京都・大阪）の町人**が文化の担い手となった。華やかで庶民的な色彩が強いのが特徴。",
+                summary: {
+                    文学: "**「元禄の三大作家」**が活躍。**井原西鶴**は町人の生活を写実的に描く**浮世草子**を大成（『好色一代男』）。**松尾芭蕉**は、自然と人生を融合させた**蕉風俳諧**を確立（『奥の細道』）。**近松門左衛門**は、義理人情の葛藤をテーマに、人形浄瑠璃や歌舞伎の脚本を多く執筆した（『曽根崎心中』）。",
+                    芸術: "**菱川師宣**が木版画による**浮世絵**を創始し、庶民の日常や遊里の風俗を描いた（『見返り美人図』）。陶芸では、**野々村仁清**が華麗な色絵陶器である**京焼**を大成。絵画では、**尾形光琳**が宗達の**琳派**様式を継承・発展させ、さらに装飾的で洗練された作風となった（『八橋蒔絵螺鈿硯箱』）。",
+                    その他: "歌舞伎は**野郎歌舞伎**へ移行し、**坂田藤十郎**、**芳沢あやめ**などの名優が登場。人形浄瑠璃では**竹本義太夫**が**義太夫節**を確立し、近松門左衛門と組んで全盛期を迎えた。",
+                },
+                artworks: [
+                    { title: "見返り美人図", artist: "菱川師宣", type: "絵画", imageUrl: "https://placehold.co/150x100/93c5fd/000000?text=見返り美人図" },
+                    { title: "八橋蒔絵螺鈿硯箱", artist: "尾形光琳", type: "工芸", imageUrl: "https://placehold.co/150x100/f9a8d4/000000?text=八橋蒔絵" },
+                ],
+                facts: [
+                    { question: "町人の生活を写実的に描く浮世草子を大成し、『好色一代男』を著した作家は[ ]である。", answer: "井原西鶴" },
+                    { question: "自然と人生を融合させた蕉風俳諧を確立し、『奥の細道』を著した人物は[ ]である。", answer: "松尾芭蕉" },
+                    { question: "人形浄瑠璃・歌舞伎の脚本で義理人情の葛藤を描いた作家は[ ]である。", answer: "近松門左衛門" },
+                    { question: "木版画による浮世絵を創始し、『見返り美人図』を描いたのは[ ]である。", answer: "菱川師宣" },
+                    { question: "宗達の琳派様式を継承・発展させた画家・工芸家は[ ]である。", answer: "尾形光琳" },
+                ]
+            },
+            {
+                period: "宝暦・天明期の文化",
+                years: "江戸中期（宝暦・天明年間頃）",
+                description: "享保の改革後の安定期。学問・思想面で大きな発展があり、庶民の芸術が洗練され、江戸文化の基礎が築かれた。",
+                summary: {
+                    学問: "**洋学（蘭学）**が発展。**杉田玄白・前野良沢**らがオランダ語の解剖書『ターヘル＝アナトミア』を翻訳し、**『解体新書』**を著した。一方、**本居宣長**が『古事記伝』を完成させ、**国学**を大成し、日本固有の精神を追究した。",
+                    芸術: "浮世絵の黄金時代。**鈴木春信**が多色刷り版画の**錦絵**を創始し、繊細で優美な美人画を描いた。その後、**喜多川歌麿**が美人画、**東洲斎写楽**が役者絵で、顔の表情や個性を強調した**大首絵**という新様式を開拓した。",
+                    文学: "庶民の風刺精神が反映された小説が流行。遊里の風俗を描く**洒落本**（**山東京伝**）や、政治批判を込めた諷刺画入りの**黄表紙**（**恋川春町**）が人気を集めた。また、**川柳**や**狂歌**といった庶民の詩歌も盛んになった。",
+                },
+                artworks: [
+                    { title: "解体新書", artist: "杉田玄白・前野良沢", type: "書物", imageUrl: "https://placehold.co/150x100/a78bfa/ffffff?text=解体新書" },
+                    { title: "ポッピンを吹く女", artist: "喜多川歌麿", type: "浮世絵", imageUrl: "https://placehold.co/150x100/99f6e4/000000?text=ポッピンを吹く女" },
+                    { title: "大谷鬼次の奴江戸兵衛", artist: "東洲斎写楽", type: "浮世絵", imageUrl: "https://placehold.co/150x100/fda4af/000000?text=写楽" },
+                ],
+                facts: [
+                    { question: "杉田玄白・前野良沢らがオランダ語の解剖書を翻訳し刊行した書物は[ ]である。", answer: "解体新書" },
+                    { question: "『古事記伝』を完成させ、国学を大成した人物は[ ]である。", answer: "本居宣長" },
+                    { question: "多色刷り浮世絵版画の「錦絵」を創始した浮世絵師は[ ]である。", answer: "鈴木春信" },
+                    { question: "美人画を得意とし、「大首絵」の新様式を開拓した浮世絵師は[ ]である。", answer: "喜多川歌麿" },
+                    { question: "当時の世相や政治批判を込めた諷刺画入りの小説を[ ]という。", answer: "黄表紙" },
+                ]
+            },
+            {
+                period: "化政文化",
+                years: "江戸後期（19世紀前半）",
+                description: "文化の中心が**江戸**に移り、より大衆的で庶民生活に密着した文学や芸術が発展。知識層の間では実証的な学問が深化を見せた。",
+                summary: {
+                    文学: "小説は細分化。**読本**では**曲亭馬琴**が『南総里見八犬伝』で**勧善懲悪**の物語を大成。**滑稽本**では**十返舎一九**が『東海道中膝栗毛』で庶民の旅行の滑稽さを描いた。遊里の恋愛を描く**人情本**（為永春水）も流行。俳諧では、**小林一茶**が庶民の生活感情を写実的に詠んだ（『おらが春』）。",
+                    芸術: "浮世絵では**風景画**が確立され、旅行ブームを反映した。**葛飾北斎**が斬新な構図の『富嶽三十六景』を、**歌川広重**が情感豊かな『東海道五十三次』を描いた。絵画では、**与謝蕪村**や**池大雅**による**南画（文人画）**も流行した。",
+                    学問: "洋学は医学や兵学など実用的な分野で発展。**緒方洪庵**は蘭学塾**適塾**を開き、福沢諭吉などを輩出。外国船の接近に対し、**高野長英**や**渡辺崋山**が海外の事情を研究したが、幕府によって**蛮社の獄**で弾圧された。",
+                },
+                artworks: [
+                    { title: "富嶽三十六景 神奈川沖浪裏", artist: "葛飾北斎", type: "浮世絵", imageUrl: "https://i.postimg.cc/5NpF8psr/A-11189-1-C0020149.jpg" },
+                    { title: "東海道五十三次 日本橋", artist: "歌川広重", type: "浮世絵", imageUrl: "https://placehold.co/150x100/34d399/000000?text=東海道五十三次" },
+                ],
+                facts: [
+                    { question: "庶民の旅行の滑稽さを描いた滑稽本『東海道中膝栗毛』の作者は[ ]である。", answer: "十返舎一九" },
+                    { question: "勧善懲悪の物語を大成し、読本『南総里見八犬伝』を著した作者は[ ]である。", answer: "曲亭馬琴" },
+                    { question: "庶民の生活感情を写実的に詠んだ俳人として知られるのは[ ]である。", answer: "小林一茶" },
+                    { question: "斬新な構図の風景画『富嶽三十六景』を描いた浮世絵師は[ ]である。", answer: "葛飾北斎" },
+                    { question: "福沢諭吉らを輩出し、緒方洪庵が開いた蘭学塾は[ ]である。", answer: "適々斎塾（適塾）" },
+                    { question: "高野長英や渡辺崋山らが弾圧された、幕府による言論弾圧事件を[ ]という。", answer: "蛮社の獄" },
+                ]
+            },
+        ];
+
+        // --- 2. グローバル変数とUI要素 ---
+        let currentPeriodIndex = 0;
+        let currentTab = 'detail'; // 初期タブを 'detail' (詳細解説) に設定 (旧 'summary')
+
+        const navElement = document.querySelector('nav');
+        const periodInfoElement = document.getElementById('period-info');
+        
+        // ドリルUI要素
+        const drillListContainer = document.getElementById('drill-list-container');
+        const drillControls = document.getElementById('drill-controls');
+        const drillResultSummary = document.getElementById('drill-result-summary'); 
+        const drillSolutionDetails = document.getElementById('drill-solution-details');
+        const solutionList = document.getElementById('solution-list');
+
+        // コンテンツUI要素の更新
+        const detailDetailsElement = document.getElementById('detail-details'); // 旧 summaryDetailsElement
+        const summaryDigestElement = document.getElementById('summary-digest'); // 新しい要約要素
+        const artGalleryElement = document.getElementById('art-gallery');
+
+        // --- 3. UI生成と初期ロード ---
+        
+        // 時代選択ボタンを生成
+        function createNavButtons() {
+            navElement.innerHTML = '';
+            cultureData.forEach((data, index) => {
+                const button = document.createElement('button');
+                button.textContent = data.period;
+                button.className = `period-button py-2 px-4 rounded-full font-semibold transition duration-200 shadow-sm whitespace-nowrap ${index === currentPeriodIndex ? 'bg-blue-600 text-white shadow-lg' : 'bg-gray-200 text-gray-800 hover:bg-blue-100'}`;
+                button.onclick = () => selectPeriod(index);
+                navElement.appendChild(button);
+            });
+        }
+
+        // 初期化関数
+        function initialize() {
+            createNavButtons();
+            // 初期状態では最初の時代を選択し、「詳細解説」タブを開く
+            selectPeriod(0);
+            changeSubTab('detail');
+        }
+
+        // --- 4. 操作ロジック ---
+        
+        // サブタブ切り替え
+        function changeSubTab(tabName) {
+            currentTab = tabName;
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active');
+            });
+
+            document.getElementById(`${tabName}-content`).classList.add('active');
+            const tabButton = document.getElementById(`tab-${tabName}`);
+            tabButton.classList.add('active');
+            
+            // ドリルタブに切り替えた際の処理
+            if (tabName === 'drill') {
+                loadDrillList(currentPeriodIndex);
+                drillControls.classList.remove('hidden');
+            } else {
+                // 詳細解説/要約タブに戻った場合、ドリルコントロールと結果表示、解答解説を隠す
+                drillControls.classList.add('hidden');
+                drillResultSummary.classList.add('hidden'); 
+                drillSolutionDetails.classList.add('hidden');
+                
+                if (tabName === 'detail') {
+                    loadDetail();
+                } else if (tabName === 'summary') {
+                    loadSummaryDigest();
+                }
+            }
+        }
+
+        // 時代選択
+        function selectPeriod(index) {
+            currentPeriodIndex = index;
+            updateNavButtons();
+            // タブの状態に応じてコンテンツをロード
+            if (currentTab === 'detail') {
+                loadDetail();
+            } else if (currentTab === 'summary') {
+                loadSummaryDigest();
+            } else {
+                loadDrillList(index);
+            }
+        }
+
+        // ナビゲーションボタンの状態を更新
+        function updateNavButtons() {
+            document.querySelectorAll('.period-button').forEach((btn, index) => {
+                if (index === currentPeriodIndex) {
+                    btn.className = 'period-button py-2 px-4 rounded-full font-semibold transition duration-200 shadow-lg bg-blue-600 text-white';
+                } else {
+                    btn.className = 'period-button py-2 px-4 rounded-full font-semibold transition duration-200 shadow-sm bg-gray-200 text-gray-800 hover:bg-blue-100';
+                }
+            });
+        }
+
+        // 詳細解説コンテンツのロード (旧 loadSummary)
+        function loadDetail() {
+            const currentData = cultureData[currentPeriodIndex];
+
+            // 時代情報の更新 (共通処理)
+            periodInfoElement.innerHTML = `
+                <h2 class="text-2xl font-bold">${currentData.period}</h2>
+                <p class="text-sm">(${currentData.years}) | 特徴: ${currentData.description}</p>
+            `;
+            
+            // 詳細解説の更新
+            const detailHtml = Object.keys(currentData.summary).map(key => {
+                let content = currentData.summary[key];
+                
+                // **キーワード** を強調表示の<span>に置換する処理
+                content = content.replace(/\*\*(.*?)\*\*/g, 
+                    '<span class="font-extrabold text-red-800 bg-yellow-200 px-1 py-0.5 rounded-md">$1</span>');
+
+                return `
+                    <div>
+                        <h4 class="text-lg font-semibold text-indigo-700">${key}</h4>
+                        <p class="pl-2 border-l-2 border-indigo-300 text-sm text-left">${content}</p>
+                    </div>
+                `;
+            }).join('');
+            
+            detailDetailsElement.innerHTML = detailHtml;
+            
+            // ギャラリーの更新
+            loadGallery(currentData.artworks);
+        }
+
+        // 要約コンテンツのロード (新規追加)
+        function loadSummaryDigest() {
+            const currentData = cultureData[currentPeriodIndex];
+
+            // 時代情報の更新 (共通処理)
+            periodInfoElement.innerHTML = `
+                <h2 class="text-2xl font-bold">${currentData.period}</h2>
+                <p class="text-sm">(${currentData.years}) | 特徴: ${currentData.description}</p>
+            `;
+
+            // 要約コンテンツの構築
+            let digestHtml = `
+                <div class="p-4 bg-blue-50 border-l-4 border-blue-400 rounded-lg shadow-sm">
+                    <h4 class="text-lg font-bold text-blue-800">📚 時代概観 (${currentData.years})</h4>
+                    <p class="text-gray-700 mt-2">${currentData.description}</p>
+                </div>
+                <h4 class="text-lg font-bold text-gray-800 border-b pb-1 mt-6">🔑 文化のキーポイント</h4>
+                <ul class="list-none pl-0 space-y-3 mt-4">
+            `;
+
+            // 詳細解説の各セクションの最初のキーポイントを抽出してリスト化
+            Object.keys(currentData.summary).forEach(key => {
+                let content = currentData.summary[key];
+                // 最初の文（句点まで）を取得。句点がない場合は全体を使用。
+                let firstSentence = content.match(/.*?[。]/) ? content.match(/.*?[。]/)[0] : content;
+                
+                // **キーワード** の強調は残す
+                firstSentence = firstSentence.replace(/\*\*(.*?)\*\*/g, 
+                    '<span class="font-extrabold text-red-800 bg-yellow-200 px-1 py-0.5 rounded-md">$1</span>');
+
+                digestHtml += `
+                    <li class="text-gray-700 p-2 bg-gray-50 rounded-lg border border-gray-100">
+                        <span class="font-extrabold text-indigo-700 mr-2">[${key}]</span> ${firstSentence}
+                    </li>
+                `;
+            });
+
+            digestHtml += `</ul>`;
+            
+            // 代表的な作品を簡潔に列挙
+            if (currentData.artworks && currentData.artworks.length > 0) {
+                const artList = currentData.artworks.map(a => `<span class="font-semibold text-gray-900">${a.title}</span>（${a.artist}）`).join('、 ');
+                digestHtml += `
+                    <h4 class="text-lg font-bold text-gray-800 border-b pb-1 mt-6">🎨 代表作品</h4>
+                    <p class="text-gray-700 mt-3 p-3 bg-white border rounded-lg">${artList}</p>
+                `;
+            }
+
+            summaryDigestElement.innerHTML = digestHtml;
+            loadGallery([]); // 要約タブではギャラリーを非表示にするため空でロード
+        }
+
+
+        // 画像ギャラリーのロード
+        function loadGallery(artworks) {
+            artGalleryElement.innerHTML = '';
+            
+            const galleryContainer = artGalleryElement.closest('.mt-8.pt-4');
+            if (artworks.length === 0) {
+                 // ギャラリー全体を非表示にする
+                 if(galleryContainer) galleryContainer.classList.add('hidden');
+                return;
+            }
+            // ギャラリー全体を表示する
+            if(galleryContainer) galleryContainer.classList.remove('hidden');
+
+
+            artworks.forEach(art => {
+                const imageUrl = art.imageUrl || `https://placehold.co/150x100/3b82f6/ffffff?text=${encodeURIComponent(art.title)}`;
+
+                const item = document.createElement('div');
+                item.className = 'flex flex-col items-center p-2 border rounded-lg hover:shadow-md transition duration-150 bg-gray-50';
+                item.innerHTML = `
+                    <div class="w-full h-28 bg-gray-200 flex items-center justify-center rounded-lg overflow-hidden">
+                        <img src="${imageUrl}" alt="${art.title}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/150x100/cccccc/ffffff?text=No+Image';">
+                    </div>
+                    <p class="text-xs font-semibold mt-2 text-center text-gray-800 leading-tight">${art.title}</p>
+                    <p class="text-xs text-gray-500">（${art.artist} / ${art.type}）</p>
+                `;
+                artGalleryElement.appendChild(item);
+            });
+        }
+        
+        // --- 5. 穴埋めドリル（リスト形式）専用ロジック ---
+
+        // 問題一覧をロード
+        function loadDrillList(periodIndex) {
+            const currentData = cultureData[periodIndex];
+            const facts = currentData.facts;
+            
+            // 結果表示と解答解説を隠す（問題ロード時）
+            drillResultSummary.classList.add('hidden');
+            drillSolutionDetails.classList.add('hidden');
+
+            if (!facts || facts.length === 0) {
+                drillListContainer.innerHTML = '<p class="text-center text-gray-500">この時代にはドリル問題がありません。</p>';
+                return;
+            }
+
+            // 時代情報の更新
+            periodInfoElement.innerHTML = `
+                <h2 class="text-2xl font-bold">${currentData.period}</h2>
+                <p class="text-sm">(${currentData.years}) | 特徴: ${currentData.description}</p>
+            `;
+
+            let html = '';
+            facts.forEach((fact, index) => {
+                const questionText = fact.question;
+                // 穴埋め部分 '[ ]' を強調表示の<span>タグに置き換える
+                const formattedQuestion = questionText.replace(/\[ \]/g, 
+                    '<span class="fill-in-gap"> [ ] </span>');
+                
+                // localStorageから以前の回答をロード (リセット機能用)
+                const storedAnswer = localStorage.getItem(`drill_answer_${periodIndex}_${index}`) || '';
+
+                html += `
+                    <div id="q-${index}" class="drill-item p-4 border border-gray-200 rounded-xl bg-white shadow-md">
+                        <p class="text-lg font-semibold text-gray-800 mb-3">
+                            <span class="text-blue-600 mr-2">${index + 1}.</span> 
+                            ${formattedQuestion}
+                        </p>
+                        
+                        <div class="flex items-center space-x-3">
+                            <label class="font-medium text-gray-600 whitespace-nowrap">解答:</label>
+                            <input type="text" id="answer-${index}" data-correct-answer="${fact.answer}" 
+                                class="user-answer-input w-full p-2 border-2 border-gray-300 rounded-lg text-base focus:ring-indigo-500 focus:border-indigo-500" 
+                                placeholder="解答を入力" value="${storedAnswer}">
+                        </div>
+
+                        <!-- 個別解答表示ボタン -->
+                        <div class="mt-3 text-right">
+                             <button onclick="toggleAnswer(${index})" id="toggle-answer-button-${index}" class="text-sm text-indigo-600 hover:text-indigo-800 font-semibold transition duration-150">
+                                 解答を表示
+                             </button>
+                        </div>
+
+                        <!-- 解答/解説エリア (初期非表示) -->
+                        <div id="answer-display-${index}" class="mt-2 p-3 bg-indigo-50 border-l-4 border-indigo-400 rounded hidden">
+                             <p class="text-sm font-bold text-indigo-800">正解: 「${fact.answer}」</p>
+                        </div>
+                        
+                        <!-- フィードバックエリア (一括判定用) -->
+                        <div id="feedback-${index}" class="feedback-area mt-2 min-h-[20px]">
+                            <!-- 判定結果がここに表示される -->
+                        </div>
+                    </div>
+                `;
+            });
+
+            drillListContainer.innerHTML = html;
+            drillControls.classList.remove('hidden'); // コントロールボタンを表示
+        }
+
+        // 個別解答の表示/非表示を切り替える
+        function toggleAnswer(index) {
+            const displayElement = document.getElementById(`answer-display-${index}`);
+            const buttonElement = document.getElementById(`toggle-answer-button-${index}`);
+            
+            if (displayElement.classList.contains('hidden')) {
+                // 表示する
+                displayElement.classList.remove('hidden');
+                buttonElement.textContent = '解答を隠す';
+                buttonElement.classList.replace('text-indigo-600', 'text-red-600');
+            } else {
+                // 隠す
+                displayElement.classList.add('hidden');
+                buttonElement.textContent = '解答を表示';
+                buttonElement.classList.replace('text-red-600', 'text-indigo-600');
+            }
+        }
+
+
+        // 文字列を正規化するヘルパー関数
+        function normalizeString(str) {
+             // 全角スペースを半角に変換、前後のスペースを削除、かっこ（）も除去
+             return str.replace(/　/g, '').replace(/[（）()]/g, '').trim().toLowerCase();
+        }
+
+        // 全ての問題を一括でチェックする
+        function checkAllAnswers() {
+            const answerInputs = document.querySelectorAll('.user-answer-input');
+            let correctCount = 0;
+            const totalCount = answerInputs.length;
+            const currentFacts = cultureData[currentPeriodIndex].facts;
+
+            answerInputs.forEach((input, index) => {
+                const userAnswer = input.value.trim();
+                const correctAnswer = input.getAttribute('data-correct-answer').trim();
+                const feedbackElement = document.getElementById(`feedback-${index}`);
+                
+                // 以前の回答を保存
+                localStorage.setItem(`drill_answer_${currentPeriodIndex}_${index}`, userAnswer);
+
+                // 初期状態のスタイルをリセット
+                input.classList.remove('border-green-500', 'border-red-500');
+                
+                if (userAnswer === '') {
+                    feedbackElement.innerHTML = `<p class="text-sm text-yellow-600">未入力です。</p>`;
+                    return;
+                }
+
+                // 判定ロジック：全角半角、スペース、かっこ（）を考慮せずに判定
+                const normalizedUserAnswer = normalizeString(userAnswer);
+                const normalizedCorrectAnswer = normalizeString(correctAnswer);
+
+                if (normalizedUserAnswer === normalizedCorrectAnswer) {
+                    feedbackElement.innerHTML = `<p class="text-sm font-bold text-green-600">✅ 正解！</p>`;
+                    input.classList.add('border-green-500');
+                    correctCount++;
+                } else {
+                    feedbackElement.innerHTML = `<p class="text-sm font-bold text-red-600">❌ 不正解。正解は「${correctAnswer}」です。</p>`;
+                    input.classList.add('border-red-500');
+                }
+            });
+
+            // 全体解答・解説一覧の構築と表示
+            let solutionHtml = '';
+            
+            currentFacts.forEach((fact, index) => {
+                // 問題文から穴埋め部分のマークアップを除去して表示 (強調したいので【___】に置換)
+                const plainQuestion = fact.question.replace(/\[ \]/g, '【___】');
+                
+                solutionHtml += `
+                    <div class="p-3 bg-gray-50 rounded-lg border border-gray-100 shadow-sm">
+                        <p class="text-sm font-semibold text-gray-700">
+                            <span class="text-blue-500 font-extrabold mr-2">${index + 1}.</span> ${plainQuestion}
+                        </p>
+                        <p class="text-base font-bold text-red-700 mt-1 pl-6">
+                            → 正解: 「${fact.answer}」
+                        </p>
+                    </div>
+                `;
+            });
+
+            solutionList.innerHTML = solutionHtml;
+            drillSolutionDetails.classList.remove('hidden');
+
+
+            // 判定結果サマリーの構築
+            const successRate = totalCount > 0 ? (correctCount / totalCount) * 100 : 0;
+            const resultMessage = totalCount > 0 ? 
+                `正答率: ${Math.round(successRate)}% (${correctCount} / ${totalCount} 問)` :
+                '問題がありません。';
+            
+            // 理解度メッセージ
+            let understandingMessage = '';
+            let borderColor = 'border-yellow-200';
+            let bgColor = 'bg-yellow-50';
+
+            if (successRate >= 90) {
+                understandingMessage = '🎉 素晴らしい！ほぼ完璧に理解できています。この知識を定着させましょう。';
+                borderColor = 'border-green-300';
+                bgColor = 'bg-green-50';
+            } else if (successRate >= 70) {
+                understandingMessage = '👍 よくできています。不正解の問題の周辺知識を見直して、知識を強固にしましょう。';
+                borderColor = 'border-blue-300';
+                bgColor = 'bg-blue-50';
+            } else if (successRate >= 40) {
+                understandingMessage = '👀 あともう一歩！解説を読み直して、基礎知識の定着を図りましょう。';
+            } else {
+                understandingMessage = '😅 まだ基礎固めの段階です。詳細解説タブでしっかり知識を確認してから再チャレンジしましょう。';
+            }
+
+            drillResultSummary.className = `mt-6 p-4 ${bgColor} border-2 ${borderColor} rounded-xl shadow-inner`;
+            drillResultSummary.innerHTML = `
+                <h4 class="text-xl font-extrabold text-gray-800 mb-2">🎓 判定結果と理解度サマリー</h4>
+                <p class="text-xl font-bold text-gray-800 mb-2">${resultMessage}</p>
+                <p class="text-base text-gray-600 mt-1">${understandingMessage}</p>
+            `;
+            drillResultSummary.classList.remove('hidden');
+        }
+        
+        // 全ての回答とフィードバックをリセットする
+        function resetAnswers() {
+            const answerInputs = document.querySelectorAll('.user-answer-input');
+            answerInputs.forEach((input, index) => {
+                input.value = '';
+                input.classList.remove('border-green-500', 'border-red-500');
+                document.getElementById(`feedback-${index}`).innerHTML = '';
+                
+                // 個別解答表示をリセット
+                const displayElement = document.getElementById(`answer-display-${index}`);
+                const buttonElement = document.getElementById(`toggle-answer-button-${index}`);
+                if (displayElement) displayElement.classList.add('hidden');
+                if (buttonElement) {
+                    buttonElement.textContent = '解答を表示';
+                    buttonElement.classList.replace('text-red-600', 'text-indigo-600');
+                }
+
+                // localStorageもリセット
+                localStorage.removeItem(`drill_answer_${currentPeriodIndex}_${index}`);
+            });
+            
+            // 結果サマリーと解答解説サマリーをクリア/非表示
+            drillResultSummary.innerHTML = '';
+            drillResultSummary.classList.add('hidden');
+            solutionList.innerHTML = '';
+            drillSolutionDetails.classList.add('hidden');
+
+            // 時代情報もリセット（再ロード）
+            selectPeriod(currentPeriodIndex);
+        }
+
+
+        // ウィンドウロード時に初期化を実行
+        window.onload = initialize;
+    </script>
+</body>
+</html>
